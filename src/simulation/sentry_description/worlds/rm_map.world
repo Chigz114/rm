@@ -1,0 +1,196 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="rm_arena">
+    
+    <!-- ==================== 物理引擎设置 ==================== -->
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+    </physics>
+
+    <!-- ==================== 光照 ==================== -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- ==================== 地面 ==================== -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- ==================== 简化 S 形赛道 (16m x 12m) ==================== -->
+    <!-- 
+    俯视图布局 (通道宽度约4m):
+    机器人起点在 (0, 0)，终点标记在右上角
+    
+    +---------------------------------------+  y=6
+    |                                       |  上通道 4m
+    |   +---------------------------+       |  y=2 (隔墙1，右开口)
+    |   |                           |       |
+    |   |      ○                    |       |  y=0 (机器人起点)
+    |   |                           |       |
+    |       +---------------------------+   |  y=-2 (隔墙2，左开口)
+    |       |                           |   |  下通道 4m
+    +---------------------------------------+  y=-6
+    
+    x: -8                               x: 8
+    -->
+
+    <!-- ==================== 外围边界 ==================== -->
+    
+    <!-- 北墙 -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 6 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>16 0.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>16 0.2 1.0</size></box></geometry>
+          <material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 南墙 -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -6 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>16 0.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>16 0.2 1.0</size></box></geometry>
+          <material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 东墙 -->
+    <model name="wall_east">
+      <static>true</static>
+      <pose>8 0 0.5 0 0 1.5708</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>12 0.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>12 0.2 1.0</size></box></geometry>
+          <material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 西墙 -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-8 0 0.5 0 0 1.5708</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>12 0.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>12 0.2 1.0</size></box></geometry>
+          <material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== S形内部隔墙 (只有2道，高度1m) ==================== -->
+    
+    <!-- 隔墙 1: y=2, 从西墙延伸到 x=4 (留右侧4m开口) -->
+    <model name="h_wall_1">
+      <static>true</static>
+      <pose>-2 2 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>12 0.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>12 0.2 1.0</size></box></geometry>
+          <material><ambient>0.7 0.3 0.3 1</ambient><diffuse>0.8 0.4 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 隔墙 2: y=-2, 从东墙延伸到 x=-4 (留左侧4m开口) -->
+    <model name="h_wall_2">
+      <static>true</static>
+      <pose>2 -2 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>12 0.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>12 0.2 1.0</size></box></geometry>
+          <material><ambient>0.3 0.3 0.7 1</ambient><diffuse>0.4 0.4 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== 通道内障碍物 (圆柱体, 高度1m, 稀疏布置) ==================== -->
+    
+    <!-- 下方通道障碍物 -->
+    <model name="obstacle_1">
+      <static>true</static>
+      <pose>4 -4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.3</radius><length>1.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.5 0.1 1</ambient><diffuse>1.0 0.6 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 中间通道障碍物 -->
+    <model name="obstacle_2">
+      <static>true</static>
+      <pose>-3 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.3</radius><length>1.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.1 0.9 0.5 1</ambient><diffuse>0.2 1.0 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 上方通道障碍物 -->
+    <model name="obstacle_3">
+      <static>true</static>
+      <pose>-4 4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.3</radius><length>1.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.5 0.1 0.9 1</ambient><diffuse>0.6 0.2 1.0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 终点区域标记 (绿色方块, 高度1m) -->
+    <model name="goal_marker">
+      <static>true</static>
+      <pose>6 4.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 1.0</size></box></geometry>
+          <material><ambient>0.0 0.8 0.0 1</ambient><diffuse>0.0 1.0 0.0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

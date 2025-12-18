@@ -1,0 +1,34 @@
+# Build and install artifacts
+build/
+install/
+log/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# VS Code local settings
+.vscode/settings.json
+.vscode/c_cpp_properties.json
+.vscode/
+
+# Imported project ignores
+Log/*.png
+Log/*.txt
+Log/*.csv
+Log/*.pdf
+PCD/*.pcd
+
+# livox_ros_driver2 scoped ignores
+src/drivers/livox_ros_driver2/.vscode
+src/drivers/livox_ros_driver2/build/
+src/drivers/livox_ros_driver2/__pycache__/
+
+# Livox-SDK2 scoped ignores
+src/drivers/Livox-SDK2/.vscode
+src/drivers/Livox-SDK2/build/
+
+# TEB local planner legacy tool configs
+.svn
+.kdev4
+*.kdev4

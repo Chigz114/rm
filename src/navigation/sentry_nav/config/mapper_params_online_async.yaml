@@ -1,0 +1,83 @@
+# SLAM Toolbox 参数配置 - 异步在线建图模式
+# 适用于 Gazebo 仿真环境
+
+slam_toolbox:
+  ros__parameters:
+    # ==================== 基本参数 ====================
+    use_sim_time: true
+    
+    # 里程计和激光雷达 frame
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    
+    # 建图模式: mapping (建图) / localization (仅定位)
+    mode: mapping
+    
+    # ==================== 处理参数 ====================
+    # 是否处理第一个扫描
+    debug_logging: false
+    throttle_scans: 1
+    
+    # 位姿更新阈值
+    transform_publish_period: 0.02  # 50 Hz
+    map_update_interval: 2.0        # 地图更新间隔 (秒)
+    
+    # 分辨率
+    resolution: 0.05                # 5cm 分辨率
+    max_laser_range: 12.0           # 最大激光范围
+    
+    # ==================== 回环检测参数 ====================
+    # 是否启用回环检测
+    do_loop_closing: true
+    loop_match_minimum_chain_size: 3
+    loop_match_maximum_variance_coarse: 3.0
+    loop_match_minimum_response_coarse: 0.35
+    loop_match_minimum_response_fine: 0.45
+    
+    # ==================== 相关性参数 ====================
+    # 扫描匹配器参数
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.1
+    
+    # 回环搜索参数
+    loop_search_space_dimension: 8.0
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+    
+    # ==================== 扫描匹配参数 ====================
+    distance_variance_penalty: 0.5
+    angle_variance_penalty: 1.0
+    
+    fine_search_angle_offset: 0.00349  # 0.2 度
+    coarse_search_angle_offset: 0.349  # 20 度
+    coarse_angle_resolution: 0.0349    # 2 度
+    
+    # ==================== 位姿约束 ====================
+    minimum_angle_penalty: 0.9
+    minimum_distance_penalty: 0.5
+    use_response_expansion: true
+    
+    # ==================== 其他参数 ====================
+    # 移动阈值 (避免原地建图)
+    minimum_travel_distance: 0.3     # 最小移动距离 (米)
+    minimum_travel_heading: 0.3      # 最小旋转角度 (弧度)
+    
+    # 扫描缓冲
+    scan_buffer_size: 10
+    scan_buffer_maximum_scan_distance: 10.0
+    
+    # 链接约束最大距离
+    link_match_minimum_response_fine: 0.1
+    link_scan_maximum_distance: 1.5
+    
+    # 位姿更新
+    tf_buffer_duration: 30.0
+    
+    # 交互式模式 (用于 RViz 插件)
+    enable_interactive_mode: true
+    
+    # 栈大小 (用于大地图)
+    stack_size_to_use: 40000000
