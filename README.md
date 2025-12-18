@@ -3,17 +3,22 @@
 ## 工作空间结构
 
 ```
-rm_sentry_ws/
-├── src/
-│   ├── drivers/
-│   │   ├── Livox-SDK2/          # Livox SDK (已安装到系统)
-│   │   └── livox_ros_driver2/   # Livox ROS 2 驱动
-│   ├── localization/
-│   │   └── FAST_LIO_ROS2/       # FAST-LIO 状态估计
-│   ├── navigation/
-│   │   ├── teb_local_planner/   # TEB 局部规划器 (humble-devel)
-│   │   └── costmap_converter/   # TEB 依赖 (humble)
-│   ├── simulation/              # [待添加] URDF, Gazebo worlds
+robomaster/
+└── rm_sentry_ws/
+    ├── src/
+    │   ├── drivers/
+    │   │   ├── Livox-SDK2/          # Livox SDK (已安装到系统)
+    │   │   └── livox_ros_driver2/   # Livox ROS 2 驱动
+    │   ├── localization/
+    │   │   └── FAST_LIO_ROS2/       # FAST-LIO 状态估计
+    │   ├── navigation/
+    │   │   ├── teb_local_planner/   # TEB 局部规划器 (humble-devel)
+    │   │   └── costmap_converter/   # TEB 依赖 (humble)
+    │   ├── simulation/              # [待添加] URDF, Gazebo worlds
+    │   └── utils/                   # [待添加] Rosbag 工具
+    ├── build/
+    ├── install/
+    └── log/
 │   └── utils/                   # [待添加] Rosbag 工具
 ├── build/
 ├── install/
@@ -32,19 +37,19 @@ rm_sentry_ws/
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/rm_sentry_ws/install/setup.bash
+source ~/robomaster/rm_sentry_ws/install/setup.bash
 ```
 
 建议添加到 `~/.bashrc`:
 ```bash
 echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
-echo "source ~/rm_sentry_ws/install/setup.bash" >> ~/.bashrc
+echo "source ~/robomaster/rm_sentry_ws/install/setup.bash" >> ~/.bashrc
 ```
 
 ### 2. 重新编译
 
 ```bash
-cd ~/rm_sentry_ws
+cd ~/robomaster/rm_sentry_ws
 colcon build --symlink-install --cmake-args -DROS_EDITION=ROS2 -DHUMBLE_ROS=humble
 ```
 
