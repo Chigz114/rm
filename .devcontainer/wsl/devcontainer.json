@@ -1,7 +1,7 @@
 {
-  "name": "rm_sentry_ws",
+  "name": "ROS 2 (WSL)",
   "build": {
-    "dockerfile": "Dockerfile",
+    "dockerfile": "../Dockerfile",
     "context": ".."
   },
   "runArgs": [
